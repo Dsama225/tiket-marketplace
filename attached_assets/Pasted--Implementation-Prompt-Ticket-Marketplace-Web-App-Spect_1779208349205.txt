@@ -1,0 +1,101 @@
+# Implementation Prompt: Ticket Marketplace Web App (Spectator / Buyer Journey)
+
+#Professional and Structured (Ideal for specifications or a technical email)
+Interface and Technology Specifications:
+
+#Landing Page (Client-Side): I would like to draw inspiration from the Netflix layout for displaying movies (horizontal scrolling, strong visuals). The interface will leverage Vue.js 3, integrating Glassmorphism visual effects (frosted glass/transparent effect).
+
+#Organizer Space: This section will be designed as a structured Dashboard, while maintaining the same modern graphic identity based on Vue.js 3 and transparency effects (Glassmorphism).
+
+## Overview
+Build a web application  that allows users to browse events, select tickets, complete payment, and access tickets post-purchase.  
+Target region: Côte d’Ivoire (Mobile Money integration required).
+
+## User Journey (A to L)
+
+### A. Landing Page
+- Display a list of events (concerts, festivals, sports, etc.)
+- Each event card shows: image, title, date, location, price.
+
+### B. Search & Filter
+- Search by keyword (artist name, venue)
+- Filters:
+  - Category (music, theatre, sport, etc.)
+  - Date (today, this weekend, this month, etc.)
+  - Location / City
+  - Price (ascending / descending)
+- Additional navigation: Upcoming events, Recommendations.
+
+### C. Event Details Page
+When user clicks an event, show:
+- Full description
+- Precise date & time
+- Venue (address, access map)
+- Ticket prices (different categories)
+- Remaining seats (if visible)
+- Reviews / rating
+- **Buy** or **Reserve** button
+
+### D. Ticket Selection
+- Choose ticket type (e.g., normal, VIP, early bird)
+- Select quantity
+- Add to cart
+
+### E. Cart & Checkout
+- Modify quantities or remove tickets
+- Apply promo code
+- Proceed to checkout
+
+### F. Identification / Sign-up
+If not logged in, offer:
+- Login (email + password)
+- Create account (email, name, phone, password)
+- Guest checkout (optional, less common)
+After login, pre-fill user data (name, email).
+
+### G. Information Input
+- Ticket holder name (if different from account)
+- Confirmation email
+- Phone number (critical for Mobile Money)
+- Accept Terms & Conditions
+
+### H. Payment (Côte d’Ivoire specific)
+Supported methods:
+- **Mobile Money**: Orange Money, MTN MoMo, Wave, Flooz
+- Credit/Debit card (Visa, Mastercard)
+- Optional: physical point-of-sale (offline, deferred)
+Flow:
+- User selects method
+- Enters required info (phone number for Mobile Money, OTP via SMS, etc.)
+
+### I. Confirmation & Ticket Delivery
+- Display success confirmation page
+- Send email receipt
+- Make tickets available in user account → “My Tickets” / “My Orders”
+- Each ticket includes a **unique QR code**
+
+### J. Ticket Management (before event)
+User can:
+- Download ticket as PDF
+- Transfer ticket to another person (if feature enabled)
+- Cancel / request refund (according to organiser’s policy)
+
+### K. Day of Event
+- User presents QR code (smartphone or printout)
+- Scanner (agent or gate) validates → access granted
+
+### L. After Event (optional)
+- User can leave a review / rating for the event
+- Receive offers for similar events
+
+## Technical Implementation Notes (Frontend & Backend)
+- **Frontend**: Responsive web app (mobile-first)
+- **Backend**: User auth, event management, cart, order processing, QR code generation
+- **Payments**: Integrate Mobile Money APIs (Orange Money, MTN MoMo, Wave, Flooz), card gateway
+- **Email**: Send confirmation and tickets
+- **Security**: QR code encryption / validation, prevent double usage
+- **Admin panel (future scope)**: Event creation, sales stats, promo codes (excluded from this prompt)
+
+## Deliverables
+- Fully functional web app implementing above user journey
+- Test cases for each step (especially Mobile Money flow)

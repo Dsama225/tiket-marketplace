@@ -1,0 +1,30 @@
+# For use with Supabase CLI (optional)
+project_id = "your-project-ref"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "http://localhost:21305"
+additional_redirect_urls = [
+  "http://localhost:21305",
+  "http://localhost:21305/auth/callback",
+  "http://localhost:21305/auth/reset-password",
+  "http://127.0.0.1:21305",
+  "http://127.0.0.1:21305/auth/callback",
+  "http://127.0.0.1:21305/auth/reset-password",
+]
